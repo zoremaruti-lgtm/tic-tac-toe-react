@@ -1,38 +1,184 @@
-.App {
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  overflow-x: hidden;
+}
+
+.app-container {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  padding: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  width: 420px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.status {
+  margin-bottom: 25px;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.square {
+  width: 110px;
+  height: 110px;
+  border: none;
+  border-radius: 18px;
+  font-size: 2.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.square:hover {
+  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.square:active {
+  transform: scale(0.96);
+}
+
+.winning-square {
+  background: linear-gradient(135deg, #00f260, #0575e6);
+  color: white;
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px #00f260;
+  }
+  to {
+    box-shadow: 0 0 25px #00f260;
+  }
+}
+
+.restart-btn {
+  margin-top: 10px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.restart-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.history-panel {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 30px;
+  width: 300px;
+  max-height: 600px;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.history-panel h2 {
+  margin-bottom: 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.history-panel ol {
+  list-style: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.history-panel li {
+  margin-bottom: 12px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.history-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
   color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-size: 0.95rem;
 }
 
-.App-link {
-  color: #61dafb;
+.history-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateX(4px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+    align-items: center;
   }
-  to {
-    transform: rotate(360deg);
+
+  .glass-card {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .board {
+    grid-template-columns: repeat(3, 90px);
+  }
+
+  .square {
+    width: 90px;
+    height: 90px;
+    font-size: 2rem;
+  }
+
+  .history-panel {
+    width: 100%;
+    max-width: 420px;
   }
 }
